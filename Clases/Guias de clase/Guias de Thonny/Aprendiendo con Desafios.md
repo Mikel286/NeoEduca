@@ -165,3 +165,32 @@ Junto con el video, se entregan imagenes de referencia del estilo de diseño 3d 
 
 ![Imagen de desafio](assets/Aprendiendo%20Desafios%201.png)
 
+## Desafio 3: Seguidor de lineas (Ejercicio de contador)
+
+### Contenidos del desafio
+
+Este desafio requiere del uso de los siguientes conceptos para ser resuelto:
+
+- Respecto a componentes de robótica
+
+    - Servomotores
+
+    - Sensor digital QTI
+
+    - Leds
+
+    - Buzzer
+
+- Respecto a contenidos de programación
+
+    - 
+
+### Descripción y reglas del desafio
+
+En este desafio tendras que hacer que tu robot recorra una pìsta de seguidor de lineas donde debera realizar una serie de acciones en funcion de la condicion `NNNN` y el valor de `cont` en la que este se encuentre al momento de recorrer la pista.
+
+Las reglas del desafio son las siguientes:
+
+1. No se puede usar ningun tipo de sensor.
+
+2. Los movimientos deben ser en linea recta.
