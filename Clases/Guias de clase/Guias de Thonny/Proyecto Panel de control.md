@@ -130,3 +130,54 @@ while bucle:
     else:
         print("El comando no se reconoce")
 ```
+
+### Ejercicio 3: Controlar Ultrasonico
+
+Tendras que hacer un programa que sea capaz de controlar y almacenar las mediciones de un sensor ultrasonico. Este ejercicio se separa en dos niveles segun si has visto `listas` en el taller o si no:
+
+- En caso de no haber visto listas dentro del taller, construye un programa que solo realice el print la medición realizada por el sensor. Si no saber por donde empezar, te dejo el siguiente código para que te guies:
+
+    ```python
+    from sensores import Ultrasonico
+    
+    sensor = Ultrasonico()
+
+    bucle = True
+    while bucle:
+        entrada = input("Entregueme su entrada: ")
+
+        if entrada == "Salir":
+            bucle = False
+        elif entrada == "Medir":
+            medicion = # Tiene que colocar código aquí 👋🏻
+            print(f"Medicion: {#tienes que colocar código aquí 👋🏻}")
+        else:
+            print("El comando no se reconoce")
+    ```
+
+- En caso de haber visto listas dentro del taller, construye un programa que sea capaz de realizar y almacenar las mediciones realizadas, ademas de ser capaz de imprimir todas las mediciones a traves de un ciclo `for`. Si no saber por donde empezar, te dejo el siguiente código para que te guies:
+
+    ```python
+    from sensores import Ultrasonico
+    
+    sensor = Ultrasonico()
+
+    mediciones = []
+
+    bucle = True
+    while bucle:
+        entrada = input("Entregueme su entrada: ")
+
+        if entrada == "Salir":
+            bucle = False
+        elif entrada == "Medir":
+            medicion = # Tiene que colocar código aquí 👋🏻
+            mediciones. # Tiene que colocar código aquí 👋🏻
+        elif entrada == "Registro":
+            for medicion in mediciones:
+                print(f"Medicion: {# Tiene que colocar código aquí 👋🏻}")
+        else:
+            print("El comando no se reconoce")
+    ```
+
+
