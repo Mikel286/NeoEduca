@@ -1,20 +1,50 @@
 # Proyecto Tienda
 
+En esta guía construirás una tienda que funciona por consola. Aprenderás Programación Orientada a Objetos (OOP) en Python creando items, registrándolos, editándolos y comprándolos.
+
 ## Entendiendo OOP
 
-### Que es OOP
+Antes de programar, revisemos los conceptos que usarás en el proyecto.
 
-### Que es una clase
+### ¿Qué es OOP?
 
-### Que es el constructor de una clase
+Es una forma de programar que organiza el código en **objetos**. Cada objeto agrupa datos y las acciones que trabajan con esos datos. En nuestra tienda, cada producto será un objeto.
 
-### Que son los atributos y metodos de una clase
+### ¿Qué es una clase?
 
-### Que es `self` en una clase
+Es el **molde** a partir del cual se crean objetos. La clase `Item` define cómo es un producto, y cada producto creado con ella es un objeto (o instancia).
+
+```python
+manzana = Item("Manzana", 100, 10)
+pera = Item("Pera", 150, 5)
+```
+
+### ¿Qué es el constructor de una clase?
+
+Es el método `__init__`. Se ejecuta automáticamente al crear un objeto y sirve para darle sus valores iniciales.
+
+### ¿Qué son los atributos y métodos de una clase?
+
+* **Atributos:** son los datos del objeto, como `nombre`, `precio` y `stock`.
+* **Métodos:** son las funciones definidas dentro de la clase, es decir, lo que el objeto puede hacer.
+
+Los atributos definidos fuera del constructor, como `precio_max`, son **atributos de clase**: todos los objetos los comparten.
+
+### ¿Qué es `self` en una clase?
+
+Representa al objeto específico que se está usando. Gracias a `self`, `manzana.precio` y `pera.precio` pueden tener valores distintos.
 
 ## Construyendo el proyecto
 
+Escribe cada bloque en tu archivo en el mismo orden en que aparece.
+
 ### Clase `Item`
+
+Fíjate en tres ideas:
+
+* El doble guion bajo (`self.__precio`) indica que el atributo es privado y no debe modificarse desde fuera de la clase.
+* `@property` permite **leer** un atributo como si fuera una variable.
+* `@atributo.setter` permite **validar** un valor antes de guardarlo.
 
 ```python
 class Item:
@@ -37,7 +67,7 @@ class Item:
     @property
     def nombre(self):
         return self.__nombre
-    
+
     @property
     def codigo(self):
         return self.__codigo
@@ -63,158 +93,211 @@ class Item:
 
     @precio.setter
     def precio(self, precio):
-
         if isinstance(precio, int):
             if precio > self.precio_max or precio < 0:
                 raise ValueError(f"El precio debe ir dentro del rango [0,{self.precio_max}]")
             else:
                 self.__precio = precio
         else:
-            raise TypeError("El precio debe ser un numero entero...")
+            raise TypeError("El precio debe ser un número entero...")
 
     @stock.setter
     def stock(self, stock):
-
         if isinstance(stock, int):
             if stock > self.stock_max or stock < 0:
                 raise ValueError(f"El stock debe ir dentro del rango [0,{self.stock_max}]")
             else:
                 self.__stock = stock
         else:
-            raise TypeError("El stock debe ser un numero entero...")     
+            raise TypeError("El stock debe ser un número entero...")
 ```
 
 ### Registro de items en la tienda
 
-```python
+La lista `items` guarda los productos. La conversión con `int()` va dentro del `try`, para que el programa no se cierre si el usuario escribe letras.
 
+```python
 items = []
 
 def registrar_item():
-
-    nombre = input("Ingrese el nombre del item: ")
-    precio = int(input("Ingrese el precio del item: "))
-    stock = int(input("Ingrese el stock del item: "))
-
     try:
+        nombre = input("Ingrese el nombre del item: ")
+        precio = int(input("Ingrese el precio del item: "))
+        stock = int(input("Ingrese el stock del item: "))
+
         item = Item(nombre, precio, stock)
         items.append(item)
-        print(f"Item {item.codigo} {item.nombre} registrado con exito")
-    except(ValueError, TypeError) as e:
+        print(f"Item {item.codigo} {item.nombre} registrado con éxito")
+    except (ValueError, TypeError) as e:
         print(f"Error: {e}")
-
 ```
 
 ### Función de opciones de tienda
 
+Recibe un diccionario donde la **llave** es el número de la opción y el **valor** es la función a ejecutar. `__name__` obtiene el nombre de esa función.
+
 ```python
 def desplegar_opciones(opciones):
-
-    print("\n_____[MENU DE OPCIONES]_____")
+    print("\n_____[MENÚ DE OPCIONES]_____")
+    print("[0] Salir")
     for llave, opcion in opciones.items():
         print(f"[{llave}] {opcion.__name__}")
-
-opciones = {}
-desplegar_opciones()
 ```
 
-### Ciclo de iniciación del menu
+### Ciclo de iniciación del menú
+
+El ciclo `while True` repite el menú hasta que el usuario elige `0`. La instrucción `opciones[opcion]()` busca la función y la ejecuta.
 
 ```python
 def menu(opciones):
-
     while True:
         desplegar_opciones(opciones)
-        opcion = input("Ingrese el numero de la opcion a realizar: ")
+        opcion = input("Ingrese el número de la opción a realizar: ")
 
         if opcion == "0":
             return
-        elif opcion in opciones.keys():
+        elif opcion in opciones:
             opciones[opcion]()
         else:
-            print(f"Opcion {opcion} no es valida...")
+            print(f"La opción {opcion} no es válida...")
 ```
+
+## Probando el proyecto
+
+Agrega este código **al final** del archivo, ya que las funciones deben estar definidas antes de usarlas.
+
+```python
+opciones = {"1": registrar_item}
+menu(opciones)
+```
+
+Registra un par de items y prueba ingresar datos incorrectos, como un precio negativo o una palabra.
 
 ## Ejercicios del proyecto
 
-### Ejericicio 1: Desplegando objetos registrados
+Escribe tus funciones **antes** del diccionario `opciones` y agrégalas a él, por ejemplo: `"2": listar_items`. Reemplaza cada `...` por tu código.
 
-Construye una funcion llamada `listar_items()` que permita mostrar una lista con la informacion detallada de todos los items registrados en la tienda de la siguiente forma:
+**Importante:** el usuario ve las posiciones desde `1`, pero las listas de Python comienzan en `0`.
+
+### Ejercicio 1: Desplegando objetos registrados
+
+Construye una función llamada `listar_items()` que muestre la información de todos los items registrados, de la siguiente forma:
 
 ```text
-[1] Nombre del item (Precio: 120$ | Stock: 34)
-[2] Nombre del item (Precio: 320$ | Stock: 11)
+[1] Nombre del item (Precio: $120 | Stock: 34)
+[2] Nombre del item (Precio: $320 | Stock: 11)
 ```
 
-Si no sabes por donde empezar, te dejo el siguiente código para guiarte:
+Código de apoyo:
 
 ```python
 def listar_items():
     print("_____[LISTA DE ITEMS]_____")
-    index = 0
+    index = 1
     for item in items:
-        print(f"[{}] {}") # Completar código
+        print(f"[{...}] {...}")  # Completar código
         index += 1
 ```
 
 ### Ejercicio 2: Eliminando items registrados
 
-Construye una funcion llamada `eliminar_item()` que permita eliminar un item registrado en la lista de items. Si no sabes por donde empezar, te dejo el siguiente código para guiarte:
+Construye una función llamada `eliminar_item()` que elimine un item de la lista según su posición.
 
 ```python
 def eliminar_item():
     try:
-        index = # Coloca código aquí
-        if index > 0 and index <= len(items) - 1:
-            item = items.pop(index)
-            print(f"El {item.nombre} fue eliminado con exito del registro...")
-    except:
-        print("Erro: El valor de posicion que ingreses debe ser un numero entero...")
+        posicion = ...  # Coloca tu código aquí
+        if 1 <= posicion <= len(items):
+            item = items.pop(posicion - 1)
+            print(f"El item {item.nombre} fue eliminado con éxito del registro...")
+        else:
+            print("No existe un item en esa posición")
+    except ValueError:
+        print("Error: la posición debe ser un número entero...")
 ```
 
 ### Ejercicio 3: Editando propiedades del item
 
-Construye funciones llamadas `editar_stock()` y `editar_precio()` que permitan editar las propiedades del item. Si no sabes por donde empezar, te dejo el siguiente código para que te guies:
+Construye las funciones `editar_stock()` y `editar_precio()`. Observa que los *setters* validan los nuevos valores por ti.
 
 ```python
 def editar_stock():
     try:
-        index = # Coloca código aquí
-        nuevo_stock = # Coloca código aquí
-        if index > 0 and index <= len(items) - 1:
-            items[index].stock = nuevo_stock
-    except(ValueError, TypeError) as e:
-        print(f"Error: {e}") 
+        posicion = ...     # Coloca tu código aquí
+        nuevo_stock = ...  # Coloca tu código aquí
+        if 1 <= posicion <= len(items):
+            items[posicion - 1].stock = nuevo_stock
+        else:
+            print("No existe un item en esa posición")
+    except (ValueError, TypeError) as e:
+        print(f"Error: {e}")
 ```
 
 ```python
 def editar_precio():
     try:
-        index = # Coloca código aquí
-        nuevo_precio = # Coloca código aquí
-        if index > 0 and index <= len(items) - 1:
-            items[index].stock = nuevo_precio
-    except(ValueError, TypeError) as e:
-        print(f"Error: {e}") 
+        posicion = ...      # Coloca tu código aquí
+        nuevo_precio = ...  # Coloca tu código aquí
+        if 1 <= posicion <= len(items):
+            items[posicion - 1].precio = nuevo_precio
+        else:
+            print("No existe un item en esa posición")
+    except (ValueError, TypeError) as e:
+        print(f"Error: {e}")
 ```
 
 ### Ejercicio 4: Comprando items de la tienda
 
-Construye una funcion llamada `comprar_item()` que permita la compra de items, guardando los items comprados en una lista llamada `items_comprados` y que reduzca en 1 en caso de una compra exitosa. Si no sabes por donde empezar, te dejo el siguiente código para guiarte:
+Construye una función llamada `comprar_item()`. Si la compra es exitosa, debe guardar el item en la lista `items_comprados` y reducir su stock en 1.
 
 ```python
-items_comprados
+items_comprados = []
 
 def comprar_item():
     try:
-        index = # Coloca el código aquí
-        if (index > 0 and index <= len(items) - 1) and (items[index].stock > 0):
-            item = # Coloca código aquí
-            items[index].stock -= 1
-            print("") # Completar código
+        posicion = ...  # Coloca tu código aquí
+        if 1 <= posicion <= len(items) and items[posicion - 1].stock > 0:
+            item = ...  # Coloca tu código aquí
+            item.stock -= 1
+            items_comprados.append(item)
+            print(...)  # Completar código
         else:
             print("El item no pudo ser comprado")
-    
-    except(ValueError, TypeError) as e:
+    except (ValueError, TypeError) as e:
         print(f"Error: {e}")
 ```
+
+### Ejercicio 5 (desafío): Pagando con dinero
+
+Ahora la compra tiene un costo. El cliente comienza con `$1500` y solo puede comprar si le alcanza.
+
+Construye una función llamada `pagar_item()` que:
+
+1. Pida la posición del item y verifique que exista.
+2. Verifique que tenga stock.
+3. Verifique que el dinero sea suficiente para pagar su precio.
+4. Si todo se cumple, descuente el dinero, reduzca el stock, guarde el item en `items_comprados` y muestre el saldo.
+5. Si algo falla, explique el motivo **sin modificar** el dinero ni el stock.
+
+Ejemplos de salida:
+
+```text
+Compraste Teclado por $800. Saldo disponible: $700
+Fondos insuficientes: te faltan $100
+```
+
+Código de apoyo:
+
+```python
+dinero = 1500
+
+def pagar_item():
+    global dinero  # Permite modificar la variable definida fuera de la función
+    try:
+        posicion = ...  # Coloca tu código aquí
+        # Completa las validaciones y el pago
+    except ValueError:
+        print("Error: la posición debe ser un número entero...")
+```
+
+**Desafío extra:** crea `recargar_dinero()`, que solo acepte montos positivos, y `ver_compras()`, que muestre los items comprados y el total gastado. Piensa qué pasaría con ese total si el precio de un item cambia después de comprarlo.
